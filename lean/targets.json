@@ -24,6 +24,30 @@
           "value": "该判据通过有限次整数运算分类所有正部件分拆，将虚轴上的零点纳入闭半平面的稳定性定义。"
         }
       },
+      "review": {
+        "boundary_cases": "Single rows and repeated parts are included. Real part zero is permitted, and both endpoint coefficients of the finite scan are included.",
+        "correspondence": {
+          "conclusion": "Closed stability holds exactly when every coefficient from 0 through d² of the stated Sylvester resultant is nonnegative.",
+          "correspondence": "The frozen graph uses zero-based labels, its independence polynomial enumerates all independent sets, and its partition polynomial uses the same exponents as Lemma 3.2. The two polynomial variables occur at different coefficient-ring levels.",
+          "definitions": "The paper gives the independence polynomial on page 1, closed stability in Definition 1.1, the graph in Definition 1.2, and the row-length polynomial in Lemma 3.2.",
+          "hypotheses": "Every nonempty weakly decreasing tuple of positive integers is represented by the corresponding antitone function on Fin (k + 1). Its first value is the width.",
+          "reviewer": "site-review-kxt54kteE_qkBkYxqsv__RSRhdgVqDH0eXYOrJM2pzI",
+          "scope": "The frozen answer covers the entire partition family of Question 4.1. Theorem 3.5 and Theorem 3.8 resolve special families, and Example 3.9 exhibits instability in a specific partition.",
+          "source_statement": "Section 4, Question 4.1, page 11 asks for necessary and sufficient conditions on the partition for its Ferrers independence polynomial to be stable."
+        },
+        "dependencies": "The source match uses Definitions 1.1 and 1.2 and Lemma 3.2. The frozen Lean definitions use Mathlib simple graphs and polynomial resultants. The fixed upstream theorem is a separate proof citation.",
+        "domains": "Finite row and column sets are indexed by natural numbers, coefficients are integers, and roots are tested after mapping to the complex numbers.",
+        "evidence": {
+          "audit_sha256": "5b2f74b3e33537d446850219e8c87b0817b2e6dfddacc6d7b879e2e6d063e775",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26ebf3518251010f339f7e01dafadcfe61b929cca396977b2e8f5a98634f5e62"
+        },
+        "nonvacuity": "The partition (1) meets both hypotheses, gives the graph polynomial 1 + 2X and the degree-one scan of 4 + 4T. The empty independent set gives constant term one at every partition.",
+        "preparer": "site-publication-fbd5313bacdba3ccfc455fe0006e85697e5612aa",
+        "reviewer": "site-review-kxt54kteE_qkBkYxqsv__RSRhdgVqDH0eXYOrJM2pzI",
+        "source_sha256": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1",
+        "target_digest": "d41ea7b528f156a95af16145aeaf44956e7d139dd6a1e8cd24ccf994e359a675"
+      },
       "source": {
         "authors": [
           "Ta Quang Anh",
@@ -36,7 +60,7 @@
         "revision": "fbd5313bacdba3ccfc455fe0006e85697e5612aa",
         "sha256": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d41ea7b528f156a95af16145aeaf44956e7d139dd6a1e8cd24ccf994e359a675"
     }
   }
