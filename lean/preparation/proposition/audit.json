@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case k = 0 is a single positive row, and equality of adjacent parts is permitted by antitonicity.",
+      "clause": "positive_partition",
+      "conclusion": "The equivalence is asserted for each such tuple, with the column count determined by its first entry.",
+      "definitions": "The Lean value at row index i represents the paper part λ_(i+1), and the value at row zero supplies m.",
+      "dependencies": "The binder over Fin (k + 1) supplies a valid zero index, and the natural-number order implements the integer partition bounds.",
+      "hypotheses": "Antitone gives the weakly decreasing row order and pointwise positivity gives λ_i ≥ 1. The first row then bounds every part.",
+      "nonvacuity": "The constant row function with value one satisfies both hypotheses for every k, including k = 0.",
+      "quantifiers": "For every natural k, the rows form an arbitrary function on Fin (k + 1), so every positive number of rows is available.",
+      "scope_and_credit": "Question 4.1 and Definition 1.2 of Ta, Hoang, and Nguyen use these partition bounds for the full Ferrers family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A column with zero-based index rowLength i − 1 is adjacent to row i. An available column at index rowLength i is excluded.",
+      "clause": "ferrers_graph",
+      "conclusion": "The two mixed adjacency branches agree under swapping endpoints, and there are no edges within either vertex class.",
+      "definitions": "The sum type keeps the vertex classes disjoint. Under the shift to zero-based labels, j.val < rowLength i expresses the paper edge condition.",
+      "dependencies": "Lean uses a Mathlib SimpleGraph on Fin n ⊕ Fin m. The two mixed branches and the remaining false branch support symmetry and looplessness.",
+      "hypotheses": "The row length is at most m by antitonicity and at least one by the partition hypothesis, so each row has its prescribed neighborhood.",
+      "nonvacuity": "Since m and every row length are positive, each row has the first column as a neighbor and the first row reaches all columns.",
+      "quantifiers": "For each allowed partition, the two summands contain all n row vertices and all m column vertices.",
+      "scope_and_credit": "This is the bipartite graph of Definition 1.2 on page 2. Question 4.1 keeps this graph family throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset survives the filter and contributes the empty product one. Singletons contribute monomials of degree one.",
+      "clause": "independence_polynomial",
+      "conclusion": "In the resulting integer polynomial, the coefficient at degree t counts the independent subsets of cardinality t.",
+      "definitions": "The IsIndepSet filter tests pairwise nonadjacency, and the product of one X per selected vertex is the monomial of that cardinality.",
+      "dependencies": "Finset.univ.powerset enumerates the graph subsets, Mathlib supplies the independent-set predicate, and Polynomial ℤ retains their integer counts.",
+      "hypotheses": "The local decidable adjacency instance permits the filter for the same Ferrers graph and inherits its vertex and edge definitions.",
+      "nonvacuity": "The unique empty subset gives constant coefficient one, so the graph polynomial satisfies the nonzero condition of Definition 1.1.",
+      "quantifiers": "The sum ranges over the powerset of the full finite vertex set and retains each independent subset exactly once.",
+      "scope_and_credit": "The graph polynomial in the root predicate implements the authors’ independence polynomial on page 1. Lemma 3.2 supplies its partition formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Roots with real part zero are admitted. A root with positive real part violates the predicate regardless of its imaginary part.",
+      "clause": "closed_stability",
+      "conclusion": "Every such root is required to have real part at most zero, as in the closed left half-plane of Definition 1.1.",
+      "definitions": "Polynomial.eval₂ applies the integer-to-complex coefficient map before evaluating at z, and z.re denotes the real part.",
+      "dependencies": "The root predicate uses the graph polynomial from the local let binding, Complex real parts and the canonical integer ring homomorphism.",
+      "hypotheses": "The root implication assumes the evaluated graph polynomial equals zero. Its constant coefficient one ensures a nonzero polynomial.",
+      "nonvacuity": "The partition (1) gives 1 + 2X, whose complex root −1/2 is an instance of the root predicate.",
+      "quantifiers": "For the graph polynomial of each permitted partition, the predicate ranges over every complex number and conditions on being a zero.",
+      "scope_and_credit": "Ta, Hoang, and Nguyen define both closed and strict stability in Definition 1.1 on pages 1–2. Question 4.1 uses closed stability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has zero subsequent rows and the first row has zero available columns outside its neighborhood. Both exponents are included.",
+      "clause": "partition_formula_and_degree",
+      "conclusion": "The integer formula is P_λ from Lemma 3.2. The highest column-only degree is m and each least-row term can attain degree e_i + 1, giving d by the maximum.",
+      "definitions": "At a zero-based index i, n − 1 − i.val converts the paper expression n − (i + 1). Adding m − rowLength i gives its exponent.",
+      "dependencies": "The row formula uses only the partition and integer polynomial arithmetic. The pinned FerrersResultant.claim records the graph polynomial identity and the degree equality.",
+      "hypotheses": "The finite index bound and the weakly decreasing positive row lengths make both natural subtractions agree with their nonnegative integer values.",
+      "nonvacuity": "The column term has positive leading coefficient and the row terms have nonnegative coefficients, so the maximal degree d is attained.",
+      "quantifiers": "The exponent is evaluated at each of the n row indices. The sum and the supremum both run over all those indices.",
+      "scope_and_credit": "The formula is the authors’ Lemma 3.2 on page 5, with the exponent rearranged. The degree expression is part of the frozen finite criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degrees are positive because d ≥ m ≥ 1. Repeated roots require no additional hypothesis on the construction.",
+      "clause": "sylvester_resultant",
+      "conclusion": "Mathlib computes the ordered Sylvester resultant in Y using degrees d,d, returning an element of ℤ[T].",
+      "definitions": "Mapping the coefficients by C gives p(Y) over ℤ[T]. Composing with the outer polynomial C(T) − Y produces p(T − Y).",
+      "dependencies": "Polynomial.map, Polynomial.comp and Polynomial.resultant implement the two polynomial layers and the Sylvester operation.",
+      "hypotheses": "For the instantiated partition polynomial, p.natDegree equals d. The leading Y coefficient of p(T − Y) is the leading coefficient of p times (−1)^d.",
+      "nonvacuity": "For λ = (1), the degree-one inputs are 1 + 2Y and 1 + 2(T − Y), giving 4 + 4T under the stated resultant order.",
+      "quantifiers": "For each allowed partition, one resultant is formed from the partition polynomial with T retained as the coefficient-ring variable.",
+      "scope_and_credit": "The resultant construction belongs to the registered TrureTuring answer. Question 4.1 asks for a criterion, and Lemma 3.2 supplies its input formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin (d² + 1) includes both coefficient zero and the coefficient at d². The weak inequalities include zero coefficients and real part zero.",
+      "clause": "finite_iff",
+      "conclusion": "The forward implication gives every required nonnegative coefficient from stability. The reverse implication gives the closed-half-plane root condition from the same scan.",
+      "definitions": "The left side is closed stability of the graph polynomial. The right side reads the integer coefficients of the Sylvester resultant of the partition polynomial.",
+      "dependencies": "The scan uses the stated maximum d, the partition formula and its resultant. The tenth conjunct of the pinned FerrersResultant.claim has this exact mathematical scope.",
+      "hypotheses": "The only partition hypotheses are weak decrease and positive entries, with m recovered from the first row. Both sides use this same partition.",
+      "nonvacuity": "The scan always has an index zero because the bound is a successor. At λ = (1), d = 1 and the two coefficients of 4 + 4T are positive.",
+      "quantifiers": "The outer partition quantifiers govern the whole equivalence. The left side ranges over complex roots and the right over every integer index from 0 through d².",
+      "scope_and_credit": "Ta, Hoang, and Nguyen pose the full classification in Question 4.1. The pinned TrureTuring result supplies this specific criterion in both directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26ebf3518251010f339f7e01dafadcfe61b929cca396977b2e8f5a98634f5e62",
+  "repository": "lean4human/L4H-20261209-130900-16B6-TaHoangNguyenFerrersStability",
+  "reviewer_operation": "site-review-kxt54kteE_qkBkYxqsv__RSRhdgVqDH0eXYOrJM2pzI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4.1 has one classification obligation over all positive partitions. The frozen README and Target encode the exact graph and its independence polynomial, adopt Definition 1.1’s closed root inequality, use the unshifted formula of Lemma 3.2 and state both implications of the finite resultant coefficient criterion. The partition formula has degree d because the maximum term degree is attained with a positive coefficient, so the Sylvester degrees agree with the README. The scan includes each index from zero to d². The resultant criterion is attributed to the fixed TrureTuring solution, and the source authors retain credit for the question, definitions and partition formula.",
+  "source_digest": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1",
+  "target_id": "proposition"
+}

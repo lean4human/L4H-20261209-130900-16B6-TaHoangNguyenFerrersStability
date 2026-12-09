@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ be any integer partition with $m=\\lambda_1\\ge\\cdots\\ge\\lambda_n\\ge1$.",
+      "id": "positive_partition",
+      "lean_fragment": "∀ (k : ℕ) (rowLength : Fin (k + 1) → ℕ),\n    Antitone rowLength → (∀ i, 0 < rowLength i) →\n    let m := rowLength 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite simple Ferrers graph $G_\\lambda$ has disjoint vertex classes $\\{x_1,\\ldots,x_n\\}$ and $\\{y_1,\\ldots,y_m\\}$, with edges $x_i y_j$ exactly when $j\\le\\lambda_i$.",
+      "id": "ferrers_graph",
+      "lean_fragment": "def FerrersStability.graph {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) :\n    SimpleGraph (Fin n ⊕ Fin m) where\n  Adj\n    | .inl i, .inr j => j.val < rowLength i\n    | .inr j, .inl i => j.val < rowLength i\n    | _, _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence polynomial is $I(G;x)=\\sum_{S}x^{|S|}$, where $S$ runs over all independent subsets of $V(G)$, including the empty set.",
+      "id": "independence_polynomial",
+      "lean_fragment": "noncomputable def FerrersStability.independencePolynomial {n : ℕ} (m : ℕ)\n    (rowLength : Fin n → ℕ) : Polynomial ℤ := by\n  letI := FerrersStability.decidableAdj (m := m) rowLength\n  exact ∑ s ∈ Finset.univ.powerset.filter\n      (fun s => (FerrersStability.graph m rowLength).IsIndepSet (s : Set (Fin n ⊕ Fin m))),\n      ∏ _v ∈ s, (X : Polynomial ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Stability means that every complex zero $z$ satisfies $\\operatorname{Re}z\\le0$.",
+      "id": "closed_stability",
+      "lean_fragment": "(∀ z : ℂ, p.eval₂ (Int.castRingHom ℂ) z = 0 → z.re ≤ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e_i=(n-i)+(m-\\lambda_i),\\qquad\nP_\\lambda(X)=(1+X)^m+X\\sum_{i=1}^n(1+X)^{e_i},\\qquad\nd=\\max\\{m,1+\\max_{1\\le i\\le n}e_i\\}.\n$$",
+      "id": "partition_formula_and_degree",
+      "lean_fragment": "def FerrersStability.rowExponent {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) (i : Fin n) : ℕ :=\n  n - 1 - i.val + (m - rowLength i)\n\n/-- The integer polynomial computed from the partition by Lemma 3.2. -/\nnoncomputable def FerrersStability.partitionPolynomial {n : ℕ} (m : ℕ)\n    (rowLength : Fin n → ℕ) : Polynomial ℤ :=\n  (1 + X) ^ m + X * ∑ i, (1 + X) ^ FerrersStability.rowExponent m rowLength i\n\n/-- Maximum independent-set size among the column-only and least-row cases. -/\ndef FerrersStability.degreeBound {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) : ℕ :=\n  max m (Finset.univ.sup fun i => FerrersStability.rowExponent m rowLength i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the integer polynomial $R_\\lambda(T)=\\operatorname{Res}_Y(P_\\lambda(Y),P_\\lambda(T-Y))$, using Sylvester degrees $d,d$ in $Y$.",
+      "id": "sylvester_resultant",
+      "lean_fragment": "noncomputable def FerrersStability.sumResultant (p : Polynomial ℤ) : Polynomial ℤ :=\n  let lifted := p.map (C : ℤ →+* Polynomial ℤ)\n  let shifted := lifted.comp (C (X : Polynomial ℤ) - X)\n  lifted.resultant shifted p.natDegree p.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $I(G_\\lambda;x)$ is stable if and only if $[T^j]R_\\lambda(T)\\ge0$ for every integer $0\\le j\\le d^2$.",
+      "id": "finite_iff",
+      "lean_fragment": "(∀ z : ℂ, p.eval₂ (Int.castRingHom ℂ) z = 0 → z.re ≤ 0) ↔\n      ∀ j : Fin (d ^ 2 + 1), 0 ≤ r.coeff j.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbd5313bacdba3ccfc455fe0006e85697e5612aa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition characterizes closed stability for every positive partition by a finite scan of nonnegative integer coefficients of a Sylvester resultant.",
+      "credit": "Ta Quang Anh, Do Trong Hoang, and Nguyen Minh Nhat pose Question 4.1 and prove the partition formula in Lemma 3.2. TrureTuring’s pinned FerrersResultant.result supplies the resultant-based answer.",
+      "motivation": "Classify closed stability of the independence polynomial of a Ferrers graph from its partition, including families outside the paper’s well-covered theorem.",
+      "statement": "What necessary and sufficient condition on $\\lambda$ determines whether the independence polynomial of $G_\\lambda$ is stable?\n\nFor each partition as above, set\n$$\ne_i=(n-i)+(m-\\lambda_i),\\qquad\nP_\\lambda(X)=(1+X)^m+X\\sum_{i=1}^n(1+X)^{e_i},\\qquad\nd=\\max\\{m,1+\\max_{1\\le i\\le n}e_i\\}.\n$$\nForm the integer polynomial $R_\\lambda(T)=\\operatorname{Res}_Y(P_\\lambda(Y),P_\\lambda(T-Y))$, using Sylvester degrees $d,d$ in $Y$. Prove that $I(G_\\lambda;x)$ is stable if and only if $[T^j]R_\\lambda(T)\\ge0$ for every integer $0\\le j\\le d^2$.",
+      "title": "Ta–Hoang–Nguyen Question 4.1 on stability of Ferrers graph independence polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有正部件分拆给出充要判据，只需扫描 Sylvester 结式在指定有限次数范围内的整数系数。",
+      "credit": "Ta Quang Anh、Do Trong Hoang 和 Nguyen Minh Nhat 提出问题 4.1，并在引理 3.2 证明分拆公式。具体结式判据由 TrureTuring 固定提交的 FerrersResultant.result 给出。",
+      "motivation": "从分拆数据判定 Ferrers 图独立多项式的闭左半平面稳定性，覆盖论文全覆盖图定理以外的分拆。",
+      "statement": "分拆 $\\lambda$ 满足什么充要条件时，Ferrers 图 $G_\\lambda$ 的独立多项式稳定？\n\n对每个上述分拆，令\n$$\ne_i=(n-i)+(m-\\lambda_i),\\qquad\nP_\\lambda(X)=(1+X)^m+X\\sum_{i=1}^n(1+X)^{e_i},\\qquad\nd=\\max\\{m,1+\\max_{1\\le i\\le n}e_i\\}.\n$$\n以 $Y$ 为消元变量，按次数 $d,d$ 计算 Sylvester 结式，得到整数系数多项式 $R_\\lambda(T)=\\operatorname{Res}_Y(P_\\lambda(Y),P_\\lambda(T-Y))$。证明 $I(G_\\lambda;x)$ 稳定当且仅当对每个整数 $0\\le j\\le d^2$ 都有 $[T^j]R_\\lambda(T)\\ge0$。",
+      "title": "Ta、Hoang 与 Nguyen 的问题 4.1：Ferrers 图独立多项式的稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-130900-16B6-TaHoangNguyenFerrersStability",
+  "review_scope": {
+    "boundary_cases": "Single rows and repeated parts are included. Real part zero is permitted, and both endpoint coefficients of the finite scan are included.",
+    "correspondence": {
+      "conclusion": "Closed stability holds exactly when every coefficient from 0 through d² of the stated Sylvester resultant is nonnegative.",
+      "correspondence": "The frozen graph uses zero-based labels, its independence polynomial enumerates all independent sets, and its partition polynomial uses the same exponents as Lemma 3.2. The two polynomial variables occur at different coefficient-ring levels.",
+      "definitions": "The paper gives the independence polynomial on page 1, closed stability in Definition 1.1, the graph in Definition 1.2, and the row-length polynomial in Lemma 3.2.",
+      "hypotheses": "Every nonempty weakly decreasing tuple of positive integers is represented by the corresponding antitone function on Fin (k + 1). Its first value is the width.",
+      "reviewer": "site-review-kxt54kteE_qkBkYxqsv__RSRhdgVqDH0eXYOrJM2pzI",
+      "scope": "The frozen answer covers the entire partition family of Question 4.1. Theorem 3.5 and Theorem 3.8 resolve special families, and Example 3.9 exhibits instability in a specific partition.",
+      "source_statement": "Section 4, Question 4.1, page 11 asks for necessary and sufficient conditions on the partition for its Ferrers independence polynomial to be stable."
+    },
+    "dependencies": "The source match uses Definitions 1.1 and 1.2 and Lemma 3.2. The frozen Lean definitions use Mathlib simple graphs and polynomial resultants. The fixed upstream theorem is a separate proof citation.",
+    "domains": "Finite row and column sets are indexed by natural numbers, coefficients are integers, and roots are tested after mapping to the complex numbers.",
+    "nonvacuity": "The partition (1) meets both hypotheses, gives the graph polynomial 1 + 2X and the degree-one scan of 4 + 4T. The empty independent set gives constant term one at every partition.",
+    "preparer": "site-publication-fbd5313bacdba3ccfc455fe0006e85697e5612aa",
+    "reviewer": "site-review-kxt54kteE_qkBkYxqsv__RSRhdgVqDH0eXYOrJM2pzI",
+    "source_sha256": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1",
+    "target_digest": "d41ea7b528f156a95af16145aeaf44956e7d139dd6a1e8cd24ccf994e359a675"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ta Quang Anh",
+      "Do Trong Hoang",
+      "Nguyen Minh Nhat"
+    ],
+    "locator": "§4, Question 4.1, p. 11. See §1, Definitions 1.1–1.2, pp. 1–2, and §3, Lemma 3.2, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Ta, Hoang, and Nguyen pose the full classification in Question 4.1 of arXiv:2611.26962v1. Their Lemma 3.2 gives the partition formula. Theorem 3.5 and Remark 3.6 give strict stability for well-covered Ferrers graphs, and Theorem 3.8 gives stable examples after adding one or two full columns. Example 3.9 exhibits instability via a numerical root. TrureTuring records D5.S3.StatisticalMechanics.HardCore.FerrersResultant.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 as a solution of §4, Question 4.1. It proves the equivalence between closed stability and the finite coefficient test for the entire partition family.",
+    "revision": "fbd5313bacdba3ccfc455fe0006e85697e5612aa",
+    "sha256": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1"
+  },
+  "source_digest": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1",
+  "sources": {
+    "README.md": {
+      "sha256": "34c95e403c0a8cc145de754a8039a0ee10b62e978bca7d2baea971d7a3d563b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.RingTheory.Polynomial.Resultant.Basic\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The Ferrers graph with zero-based row and column indices. -/\ndef FerrersStability.graph {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) :\n    SimpleGraph (Fin n ⊕ Fin m) where\n  Adj\n    | .inl i, .inr j => j.val < rowLength i\n    | .inr j, .inl i => j.val < rowLength i\n    | _, _ => False\n  symm := ⟨by\n    intro a b\n    cases a <;> cases b <;> exact id⟩\n  loopless := ⟨by\n    intro a\n    cases a <;> exact id⟩\n\ndef FerrersStability.decidableAdj {n m : ℕ} (rowLength : Fin n → ℕ) :\n    DecidableRel (FerrersStability.graph m rowLength).Adj := by\n  intro a b\n  cases a <;> cases b <;> dsimp [FerrersStability.graph] <;> infer_instance\n\n/-- One monomial for each independent subset of the full vertex set. -/\nnoncomputable def FerrersStability.independencePolynomial {n : ℕ} (m : ℕ)\n    (rowLength : Fin n → ℕ) : Polynomial ℤ := by\n  letI := FerrersStability.decidableAdj (m := m) rowLength\n  exact ∑ s ∈ Finset.univ.powerset.filter\n      (fun s => (FerrersStability.graph m rowLength).IsIndepSet (s : Set (Fin n ⊕ Fin m))),\n      ∏ _v ∈ s, (X : Polynomial ℤ)\n\n/-- Number of free vertices when the least selected row is i. -/\ndef FerrersStability.rowExponent {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) (i : Fin n) : ℕ :=\n  n - 1 - i.val + (m - rowLength i)\n\n/-- The integer polynomial computed from the partition by Lemma 3.2. -/\nnoncomputable def FerrersStability.partitionPolynomial {n : ℕ} (m : ℕ)\n    (rowLength : Fin n → ℕ) : Polynomial ℤ :=\n  (1 + X) ^ m + X * ∑ i, (1 + X) ^ FerrersStability.rowExponent m rowLength i\n\n/-- Maximum independent-set size among the column-only and least-row cases. -/\ndef FerrersStability.degreeBound {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) : ℕ :=\n  max m (Finset.univ.sup fun i => FerrersStability.rowExponent m rowLength i + 1)\n\n/-- The Sylvester resultant in Y of p(Y) and p(T - Y), with coefficients in ℤ[T]. -/\nnoncomputable def FerrersStability.sumResultant (p : Polynomial ℤ) : Polynomial ℤ :=\n  let lifted := p.map (C : ℤ →+* Polynomial ℤ)\n  let shifted := lifted.comp (C (X : Polynomial ℤ) - X)\n  lifted.resultant shifted p.natDegree p.natDegree\n\n/-- Ta–Hoang–Nguyen, arXiv:2611.26962v1, Question 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (rowLength : Fin (k + 1) → ℕ),\n    Antitone rowLength → (∀ i, 0 < rowLength i) →\n    let m := rowLength 0\n    let p := FerrersStability.independencePolynomial m rowLength\n    let d := FerrersStability.degreeBound m rowLength\n    let r := FerrersStability.sumResultant (FerrersStability.partitionPolynomial m rowLength)\n    (∀ z : ℂ, p.eval₂ (Int.castRingHom ℂ) z = 0 → z.re ≤ 0) ↔\n      ∀ j : Fin (d ^ 2 + 1), 0 ≤ r.coeff j.val\n",
+    "state": "preparing",
+    "target_digest": "d41ea7b528f156a95af16145aeaf44956e7d139dd6a1e8cd24ccf994e359a675"
+  },
+  "target_id": "proposition"
+}
