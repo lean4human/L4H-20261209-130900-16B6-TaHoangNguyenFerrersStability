@@ -27,10 +27,11 @@ def FerrersStability.decidableAdj {n m : ℕ} (rowLength : Fin n → ℕ) :
 /-- One monomial for each independent subset of the full vertex set. -/
 noncomputable def FerrersStability.independencePolynomial {n : ℕ} (m : ℕ)
     (rowLength : Fin n → ℕ) : Polynomial ℤ := by
-  letI := FerrersStability.decidableAdj (m := m) rowLength
-  exact ∑ s ∈ Finset.univ.powerset.filter
-      (fun s => (FerrersStability.graph m rowLength).IsIndepSet (s : Set (Fin n ⊕ Fin m))),
-      ∏ _v ∈ s, (X : Polynomial ℤ)
+  classical
+  let subsets := (Finset.univ : Finset (Fin n ⊕ Fin m)).powerset
+  let independentSubsets := subsets.filter fun s =>
+    (FerrersStability.graph m rowLength).IsIndepSet (s : Set (Fin n ⊕ Fin m))
+  exact independentSubsets.sum fun s => s.prod fun _ => (X : Polynomial ℤ)
 
 /-- Number of free vertices when the least selected row is i. -/
 def FerrersStability.rowExponent {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) (i : Fin n) : ℕ :=
