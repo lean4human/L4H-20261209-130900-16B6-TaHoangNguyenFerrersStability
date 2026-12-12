@@ -24,6 +24,30 @@
           "value": "该判据通过有限次整数运算分类所有正部件分拆，将虚轴上的零点纳入闭半平面的稳定性定义。"
         }
       },
+      "review": {
+        "boundary_cases": "The case of one positive part and cases of repeated parts are included. The empty subset contributes one, imaginary-axis roots are allowed, and both ends of the coefficient scan are checked.",
+        "correspondence": {
+          "conclusion": "Closed stability is equivalent to nonnegativity of every coefficient of the specified resultant from the constant term through the square of the input degree, inclusive.",
+          "correspondence": "The target encodes columns and rows with zero-based indices, enumerates actual independent subsets, and uses the paper’s row-length formula to compute the resultant.",
+          "definitions": "The paper counts independent vertex subsets by cardinality. The target defines the same graph and polynomial and uses the paper’s closed left half-plane convention.",
+          "hypotheses": "For every positive number of rows, the integer row lengths are weakly decreasing and positive, and the first row length is the number of columns.",
+          "reviewer": "site-review-ApfvRTqLTLgFNraQXkpWyt1r-dK9tdf95LcITr3-uAE",
+          "scope": "Question 4.1 quantifies over all positive partitions. The paper gives separate results for well-covered graphs and column extensions. The full criterion comes from the fixed Trureturing result.",
+          "source_statement": "Question 4.1 on page eleven asks for necessary and sufficient conditions on the partition for stability of the associated Ferrers independence polynomial."
+        },
+        "dependencies": "The frozen definitions use Mathlib for graphs, finite subsets, polynomials and resultants. The fixed Trureturing statement supplies the same equivalence. The citation identifies the constant product over an independent subset with the indeterminate raised to the subset cardinality.",
+        "domains": "The graph is finite, the partition parts and coefficient indices are natural numbers, the polynomial arithmetic is over the integers, and root evaluation uses complex numbers.",
+        "evidence": {
+          "audit_sha256": "4092f0add34ae35bcca2cca2ff02a116a0e765607cabc269782525458be5fcb6",
+          "owner_pull_request": 3,
+          "proposal_sha256": "8b3f8ff9182515cc6084c1258c58999752ac128f5c12ea85ae12aa669ca618ce"
+        },
+        "nonvacuity": "Constant positive row functions satisfy the hypotheses for each positive number of rows. For one row of length one the graph has a single edge and its polynomial has a negative real root.",
+        "preparer": "site-publication-82c19eea70d219350c9d757627b1c4ae6e53477f",
+        "reviewer": "site-review-ApfvRTqLTLgFNraQXkpWyt1r-dK9tdf95LcITr3-uAE",
+        "source_sha256": "7360f932053d66b76186e406e66af07b02e9d587451cc2b12d4603faad427c5d",
+        "target_digest": "3481f4ae4c58379d9d3525bb99ccc8e13cce6ee53f07a8d08da4cf4dcfb1158c"
+      },
       "source": {
         "authors": [
           "Ta Quang Anh",
@@ -36,7 +60,7 @@
         "revision": "82c19eea70d219350c9d757627b1c4ae6e53477f",
         "sha256": "7360f932053d66b76186e406e66af07b02e9d587451cc2b12d4603faad427c5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3481f4ae4c58379d9d3525bb99ccc8e13cce6ee53f07a8d08da4cf4dcfb1158c"
     }
   }
