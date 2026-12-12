@@ -29,9 +29,9 @@ noncomputable def FerrersStability.independencePolynomial {n : ℕ} (m : ℕ)
     (rowLength : Fin n → ℕ) : Polynomial ℤ := by
   classical
   let subsets := (Finset.univ : Finset (Fin n ⊕ Fin m)).powerset
-  let independentSubsets := subsets.filter fun s =>
-    (FerrersStability.graph m rowLength).IsIndepSet (s : Set (Fin n ⊕ Fin m))
-  exact independentSubsets.sum fun s => s.prod fun _ => (X : Polynomial ℤ)
+  let independentSubsets := subsets.filter fun (s : Finset (Fin n ⊕ Fin m)) =>
+    (FerrersStability.graph m rowLength).IsIndepSet (↑s : Set (Fin n ⊕ Fin m))
+  exact Finset.sum independentSubsets fun s => (X : Polynomial ℤ) ^ s.card
 
 /-- Number of free vertices when the least selected row is i. -/
 def FerrersStability.rowExponent {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) (i : Fin n) : ℕ :=

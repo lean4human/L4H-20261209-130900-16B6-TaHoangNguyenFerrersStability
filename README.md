@@ -30,7 +30,7 @@ Location: §4, Question 4.1, p. 11. See §1, Definitions 1.1–1.2, pp. 1–2, a
 
 Ta, Hoang, and Nguyen pose the full classification in Question 4.1 of arXiv:2611.26962v1. Their Lemma 3.2 gives the partition formula. Theorem 3.5 and Remark 3.6 give strict stability for well-covered Ferrers graphs, and Theorem 3.8 gives stable examples after adding one or two full columns. Example 3.9 exhibits instability via a numerical root. TrureTuring records D5.S3.StatisticalMechanics.HardCore.FerrersResultant.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 as a solution of §4, Question 4.1. It proves the equivalence between closed stability and the finite coefficient test for the entire partition family.
 
-Previous manuscript commit: `fbd5313bacdba3ccfc455fe0006e85697e5612aa`
+Previous manuscript commit: `5f678c3ea0bf448db0588352dce8c2477d6c7d1f`
 
 ## 中文题面
 
