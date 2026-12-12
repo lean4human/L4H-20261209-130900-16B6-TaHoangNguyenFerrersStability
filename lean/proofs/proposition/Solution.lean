@@ -20,9 +20,26 @@ private theorem ferrersIndependencePolynomial_eq {n m : ℕ} (rowLength : Fin n 
   · intro s _
     simp only [Finset.prod_const]
 
+private theorem ferrersDegreeBound_eq {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) :
+    FerrersStability.degreeBound m rowLength = FerrersResultant.degreeBound m rowLength := by
+  rfl
+
+private theorem ferrersPartitionPolynomial_eq {n : ℕ} (m : ℕ) (rowLength : Fin n → ℕ) :
+    FerrersStability.partitionPolynomial m rowLength =
+      FerrersResultant.explicitPolynomial m rowLength := by
+  rfl
+
+private theorem ferrersSumResultant_eq (p : Polynomial ℤ) :
+    FerrersStability.sumResultant p =
+      D5.S3.Analytic.Polynomial.PairSumStability.sumResultant p := by
+  rfl
+
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro k rowLength hrow hpos
   obtain ⟨_, _, _, _, _, _, _, _, _, hstability, _, _⟩ :=
     FerrersResultant.result k rowLength hrow hpos
-  simpa only [ferrersIndependencePolynomial_eq] using hstability
+  dsimp only
+  rw [ferrersIndependencePolynomial_eq, ferrersDegreeBound_eq,
+    ferrersPartitionPolynomial_eq, ferrersSumResultant_eq]
+  exact hstability
