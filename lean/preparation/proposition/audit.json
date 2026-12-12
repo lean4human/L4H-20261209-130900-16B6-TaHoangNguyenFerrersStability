@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero value of k gives a single row and equal positive parts remain admissible.",
+      "clause": "positive_partition",
+      "conclusion": "The equivalence applies to every positive partition, with the column count fixed by its first part.",
+      "definitions": "The value on index zero is the first part and determines the number of columns.",
+      "dependencies": "The finite index type makes the first row available and the natural order expresses the positive integer partition bounds.",
+      "hypotheses": "Antitonicity allows equal parts and pointwise positivity puts every part at least one.",
+      "nonvacuity": "For any positive row count, a constant row function with value one satisfies both hypotheses.",
+      "quantifiers": "For each natural number k, every row function on the k plus one indices is included.",
+      "scope_and_credit": "Definition 1.2 and Question 4.1 by Ta, Hoang, and Nguyen set this unrestricted positive partition domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column is adjacent to every row, the first row is adjacent to every column, and there are no loops.",
+      "clause": "ferrers_graph",
+      "conclusion": "A column with zero-based index below its row length is adjacent exactly when the corresponding one-based index is at most that length.",
+      "definitions": "The sum of finite index types represents the two disjoint vertex classes of the Ferrers graph.",
+      "dependencies": "The two cross-side cases enforce an undirected graph and the remaining cases provide the same-side nonadjacency.",
+      "hypotheses": "The first part fixes the column count and bounds all subsequent row lengths by antitonicity.",
+      "nonvacuity": "A partition with one part of size one gives one row vertex, one column vertex, and one edge.",
+      "quantifiers": "Every row and column vertex is indexed once, and adjacency is defined for every pair of vertices.",
+      "scope_and_credit": "The full Ferrers graph is the graph defined in Definition 1.2 of Ta, Hoang, and Nguyen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset meets the independence predicate and contributes the constant one by the zeroth power.",
+      "clause": "independent_sets",
+      "conclusion": "Each retained finite subset contributes the indeterminate raised to its cardinality, which is exactly its weight in the independence polynomial.",
+      "definitions": "The powerset of the full vertex finset consists of finsets. The filter explicitly coerces each candidate to a set for the graph independence predicate.",
+      "dependencies": "Mathlib provides the finite powerset, the set-based independence predicate, and the cardinality used in the polynomial exponent.",
+      "hypotheses": "The graph comes from the positive partition and the subset filter uses its actual edge relation.",
+      "nonvacuity": "The empty and singleton vertex subsets always contribute, so the sum represents a nonzero polynomial.",
+      "quantifiers": "The sum ranges over every independent subset of the entire finite vertex set.",
+      "scope_and_credit": "The introduction of Ta, Hoang, and Nguyen defines coefficients by independent sets of each cardinality, including size zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no later rows, and the first row has no allowed columns beyond its length.",
+      "clause": "partition_polynomial",
+      "conclusion": "The column-only term and the least-row terms give precisely the independence polynomial of the original graph.",
+      "definitions": "The exponent adds the number of later rows to the number of columns beyond the least selected row’s length.",
+      "dependencies": "Bounds on the row index and row length ensure that the natural-number subtractions implement the stated integer differences.",
+      "hypotheses": "Nonincreasing parts give nested neighborhoods, so a column available to the least selected row is available to every later row.",
+      "nonvacuity": "The column-only term includes the empty set, and each least-row term includes the singleton consisting of its chosen row.",
+      "quantifiers": "The formula sums over every possible least selected row, with a separate term for sets that select no row.",
+      "scope_and_credit": "Lemma 3.2 of Ta, Hoang, and Nguyen gives this formula, with the exponent rearranged into two nonnegative counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent of zero gives a degree-one row term, and tied degrees contribute additively to the leading coefficient.",
+      "clause": "degree",
+      "conclusion": "Each candidate degree occurs with positive leading coefficient, giving the stated maximum as the actual degree.",
+      "definitions": "The finite supremum over row indices gives the largest least-row exponent after adding one for the chosen row.",
+      "dependencies": "Every summand of the partition polynomial has nonnegative coefficients, so their maximum degree survives addition.",
+      "hypotheses": "There is at least one row and the column count is positive, so the finite maximum is over an inhabited family.",
+      "nonvacuity": "The column-only term has positive degree and a leading coefficient of one.",
+      "quantifiers": "The maximum includes the column-only degree and the degree for every possible least row.",
+      "scope_and_credit": "This degree calculation specializes the polynomial of Lemma 3.2 and is recorded in the fixed Trureturing statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the single row and single column the partition polynomial is linear, so both Sylvester degrees are one.",
+      "clause": "sylvester_resultant",
+      "conclusion": "The resultant uses the original polynomial first and the polynomial at the outer parameter minus the eliminated variable second.",
+      "definitions": "Lifting integer coefficients to constant polynomials introduces an outer parameter distinct from the eliminated variable.",
+      "dependencies": "The coefficient lift, composition, and degree arguments implement the Sylvester resultant over the integer polynomial ring.",
+      "hypotheses": "Both polynomials in the eliminated variable have the degree of the partition polynomial, since substitution multiplies the leading coefficient by a sign.",
+      "nonvacuity": "The positive leading coefficient in the partition polynomial yields a nonzero resultant with positive leading coefficient as recorded upstream.",
+      "quantifiers": "One integer polynomial in the outer parameter is formed for each admissible partition.",
+      "scope_and_credit": "The resultant criterion is the answer recorded by Trureturing to the question of Ta, Hoang, and Nguyen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real part zero is included, and the polynomial’s constant term excludes zero itself as a root.",
+      "clause": "closed_stability",
+      "conclusion": "The nonpositive real-part inequality places every root in the closed left half-plane.",
+      "definitions": "Complex evaluation casts the integer coefficients into the complex field and the real part is taken at the root.",
+      "dependencies": "The complex evaluation and real-part projection implement the domain and boundary in Definition 1.1.",
+      "hypotheses": "The definition is applied to the independence polynomial, whose constant term one ensures the required nonzero polynomial.",
+      "nonvacuity": "The one-edge example has polynomial one plus twice the indeterminate and a negative real root.",
+      "quantifiers": "The root condition is imposed for every complex number at which the actual graph polynomial vanishes.",
+      "scope_and_credit": "Definition 1.1 by Ta, Hoang, and Nguyen defines closed stability separately from the strict stability of well-covered examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the constant and leading coefficients are included, and coefficients equal to zero pass the nonnegativity test.",
+      "clause": "coefficient_equivalence",
+      "conclusion": "The biconditional proves that stable graphs pass the scan and that graphs passing the scan are stable.",
+      "definitions": "The finite type with size one more than the degree squared enumerates the coefficient indices from zero through its largest allowed value.",
+      "dependencies": "The fixed Trureturing theorem gives the degree of the resultant and its tenth conjunct gives the equivalence with this finite scan.",
+      "hypotheses": "The scan uses the integer resultant constructed from the partition formula with the actual input degrees.",
+      "nonvacuity": "For the one-edge graph the independence root is negative and both coefficients of its linear resultant are positive.",
+      "quantifiers": "For each positive partition the root condition is equivalent to the inequalities on every index up to and including the square of the degree.",
+      "scope_and_credit": "Question 4.1 asks for necessary and sufficient conditions on the partition and the fixed Trureturing declaration supplies this test.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b3f8ff9182515cc6084c1258c58999752ac128f5c12ea85ae12aa669ca618ce",
+  "repository": "lean4human/L4H-20261209-130900-16B6-TaHoangNguyenFerrersStability",
+  "reviewer_operation": "site-review-ApfvRTqLTLgFNraQXkpWyt1r-dK9tdf95LcITr3-uAE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4.1 on page eleven quantifies over all nonempty positive partitions and asks for a necessary and sufficient condition. Definition 1.2 fixes the graph, the introduction counts independent sets including the empty set, and Definition 1.1 requires each root to have nonpositive real part. Lemma 3.2 gives the row-length polynomial. The fixed Trureturing result supplies the necessary and sufficient condition applied to that exact family in the manuscript. The eight clauses cover the partition, adjacency, independent-set sum, row formula, degree, Sylvester resultant, root condition and full coefficient equivalence.",
+  "source_digest": "7360f932053d66b76186e406e66af07b02e9d587451cc2b12d4603faad427c5d",
+  "target_id": "proposition"
+}
